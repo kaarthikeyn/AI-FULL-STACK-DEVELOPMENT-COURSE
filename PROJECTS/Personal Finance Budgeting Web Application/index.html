@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinTrack — Personal Finance Budgeting</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">FinTrack</h1>
+          <p class="brand-tagline">Personal Finance Manager</p>
+        </div>
+      </div>
+      <div class="income-field">
+        <label for="monthlyIncome" class="income-label">Monthly Income</label>
+        <div class="income-input-wrap">
+          <span class="currency-symbol">&#8377;</span>
+          <input type="number" id="monthlyIncome" placeholder="0.00" min="0" step="0.01" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- ===== SUMMARY CARDS ===== -->
+    <section class="cards-row">
+      <div class="card card-daily">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Daily Expenses</p>
+          <p class="card-value" id="dailyTotal">&#8377;0.00</p>
+        </div>
+      </div>
+      <div class="card card-weekly">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M8 14h.01M12 14h.01M16 14h.01"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Weekly Expenses</p>
+          <p class="card-value" id="weeklyTotal">&#8377;0.00</p>
+        </div>
+      </div>
+      <div class="card card-monthly">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Monthly Expenses</p>
+          <p class="card-value" id="monthlyTotal">&#8377;0.00</p>
+        </div>
+      </div>
+      <div class="card card-saving">
+        <div class="card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-label">Monthly Saving</p>
+          <p class="card-value" id="monthlySaving">&#8377;0.00</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CHART + CONTROLS ===== -->
+    <section class="panel-row">
+
+      <!-- Pie Chart -->
+      <div class="panel chart-panel">
+        <div class="panel-header">
+          <h2 class="panel-title">Financial Overview</h2>
+          <p class="panel-sub" id="chartSubtitle">Monthly breakdown</p>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="expenseChart"></canvas>
+          <div id="emptyChart" class="empty-chart hidden">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+            </svg>
+            <p>Add expenses to see your chart</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="panel controls-panel">
+        <div class="search-row">
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Search expenses..." />
+            <button id="clearSearch" class="clear-btn" title="Clear search">&#10005;</button>
+          </div>
+        </div>
+
+        <div class="filter-section">
+          <p class="filter-heading">Filters</p>
+          <div class="filter-grid">
+            <div class="filter-group">
+              <label>Payment Paid</label>
+              <select id="filterPaid">
+                <option value="all">All</option>
+                <option value="success">Payment Success</option>
+                <option value="failed">Payment Failed</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Payment Cycle</label>
+              <select id="filterCycle">
+                <option value="all">All</option>
+                <option value="one-time">One Time</option>
+                <option value="monthly">Monthly</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Status</label>
+              <select id="filterStatus">
+                <option value="all">All</option>
+                <option value="success">Success</option>
+                <option value="pending">Pending</option>
+                <option value="due-date-end">Due Date End</option>
+                <option value="reminder">Reminder</option>
+              </select>
+            </div>
+          </div>
+          <button id="resetFilters" class="btn btn-ghost btn-sm">Reset Filters</button>
+        </div>
+
+        <div class="action-row">
+          <button id="addExpenseBtn" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Add Expense
+          </button>
+          <button id="exportExcel" class="btn btn-export">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Export to Excel
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== EXPENSE TABLE ===== -->
+    <section class="table-section">
+      <div class="table-topbar">
+        <h2 class="panel-title">Expense Records</h2>
+        <span class="record-count" id="recordCount">0 records</span>
+      </div>
+      <div class="table-scroll">
+        <table id="expenseTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Expense</th>
+              <th>Cost (&#8377;)</th>
+              <th>Paid</th>
+              <th>Bill Date</th>
+              <th>Payment Cycle</th>
+              <th>Paid Amount (&#8377;)</th>
+              <th>Due Date</th>
+              <th>Status</th>
+              <th>Monthly Saving (&#8377;)</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody">
+            <tr class="empty-row">
+              <td colspan="11">
+                <div class="empty-state">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#d1d5db" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/>
+                  </svg>
+                  <p>No expenses yet. Click <strong>Add Expense</strong> to get started.</p>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== ADD / EDIT MODAL ===== -->
+  <div id="expenseModal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add Expense</h2>
+        <button class="modal-close" id="closeModal" title="Close">&#10005;</button>
+      </div>
+      <form id="expenseForm" novalidate>
+        <input type="hidden" id="expenseId" />
+        <div class="form-grid">
+          <div class="form-group span-2">
+            <label for="expenseName">Expense Name <span class="req">*</span></label>
+            <input type="text" id="expenseName" placeholder="e.g. Rent, Netflix, Groceries" required />
+          </div>
+          <div class="form-group">
+            <label for="expenseCost">Cost (&#8377;) <span class="req">*</span></label>
+            <input type="number" id="expenseCost" placeholder="0.00" min="0" step="0.01" required />
+          </div>
+          <div class="form-group">
+            <label for="expensePaid">Paid Status <span class="req">*</span></label>
+            <select id="expensePaid" required>
+              <option value="">Select...</option>
+              <option value="success">Payment Success</option>
+              <option value="failed">Payment Failed</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="billDate">Bill Date <span class="req">*</span></label>
+            <input type="date" id="billDate" required />
+          </div>
+          <div class="form-group">
+            <label for="paymentCycle">Payment Cycle <span class="req">*</span></label>
+            <select id="paymentCycle" required>
+              <option value="">Select...</option>
+              <option value="one-time">One Time</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="paidAmount">Paid Amount (&#8377;)</label>
+            <input type="number" id="paidAmount" placeholder="0.00" min="0" step="0.01" />
+          </div>
+          <div class="form-group">
+            <label for="dueDate">Due Date</label>
+            <input type="date" id="dueDate" />
+          </div>
+          <div class="form-group">
+            <label for="expenseStatus">Status <span class="req">*</span></label>
+            <select id="expenseStatus" required>
+              <option value="">Select...</option>
+              <option value="success">Success</option>
+              <option value="pending">Pending</option>
+              <option value="due-date-end">Due Date End</option>
+              <option value="reminder">Reminder</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="monthlySavingAmt">Monthly Saving (&#8377;)</label>
+            <input type="number" id="monthlySavingAmt" placeholder="0.00" min="0" step="0.01" />
+          </div>
+        </div>
+        <div id="formError" class="form-error hidden">Please fill in all required fields.</div>
+        <div class="modal-footer">
+          <button type="button" id="cancelModal" class="btn btn-ghost">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Expense</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== DELETE CONFIRM MODAL ===== -->
+  <div id="deleteModal" class="modal-backdrop hidden">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Delete Expense</h2>
+        <button class="modal-close" id="closeDeleteModal">&#10005;</button>
+      </div>
+      <p class="delete-msg">Are you sure you want to delete <strong id="deleteExpenseName"></strong>? This cannot be undone.</p>
+      <div class="modal-footer">
+        <button id="cancelDelete" class="btn btn-ghost">Cancel</button>
+        <button id="confirmDelete" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
