@@ -70,3 +70,20 @@ Mailto link fixed
 Email input uses type="email"
 Stray empty anchor removed
 Nothing left to flag — the file is in good shape.
+
+# Day 9  -  10th July 2026
+# Ai Prompt
+
+    if i add task with the empty searchbar, the task is adding with empty box, have to fix that bug - (if i press add task or enter with the empty searchbar it should not add), guide me to fix that
+
+# What AI Gave
+
+AI checked TaskForm.jsx (the file open in the editor) and traced the whole flow:
+1. TaskForm.jsx's submit() function already had a guard:
+   if(task.trim()==="") { return; }
+   This runs before onAddTask(task) is called and before setTask("") clears the input, so it should block both the "ADD TASK" button and pressing Enter (since both trigger the form's onSubmit).
+
+
+# Fixed
+
+Confirmed TaskForm.jsx has the fix in place (task.trim()==="" check on submit) — restarted the dev server and hard-refreshed the browser, and the empty task no longer gets added.

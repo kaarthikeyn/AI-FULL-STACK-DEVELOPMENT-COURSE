@@ -1,0 +1,148 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  min-height: 100vh;
+}
+
+/* Container */
+.Card {
+  width: 100%;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  color: white;
+  font-size: 2.8rem;
+  letter-spacing: 1px;
+}
+
+/* Search Bar */
+.searchbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 500px;
+  margin: 0 auto 10px;
+  background: white;
+  border-radius: 50px;
+  padding: 8px 8px 8px 20px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: box-shadow 0.3s ease;
+}
+
+.searchbar:focus-within {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.searchbar-icon {
+  font-size: 18px;
+  color: #999;
+}
+
+.searchbar-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  padding: 10px 0;
+  color: #333;
+  background: transparent;
+}
+
+.searchbar-input::placeholder {
+  color: #aaa;
+}
+
+.searchbar-button {
+  border: none;
+  outline: none;
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  color: white;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchbar-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(9, 132, 227, 0.4);
+}
+
+.searchbar-button:active {
+  transform: translateY(0);
+}
+
+/* Grid Layout */
+.weathergrid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Weather Card */
+.card {
+  width: 100%;
+  max-width: 350px;
+  background: white;
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+  transition: 0.3s ease;
+  border-top: 6px solid blue;
+}
+
+.card:hover {
+  transform: translateY(8px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* City Name */
+.card h2 {
+  color: #0984e3;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Card Text */
+.card p {
+  margin: 12px 0;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.5;
+}
+
+/* Bold Labels */
+.card strong {
+  color: #222;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .Card {
+    width: 95%;
+  }
+}
