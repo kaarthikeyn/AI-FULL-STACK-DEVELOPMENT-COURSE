@@ -1,24 +1,28 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
-
-# Editor directories and files
-.vscode/*
-!.vscode/extensions.json
-.idea
+# Ignore system-specific files
 .DS_Store
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Thumbs.db
+
+# Ignore external dependencies and package folders
+node_modules/
+.venv/
+venv/
+env/
+
+# Ignore build outputs and compiled files
+dist/
+build/
+*.exe
+*.o
+
+# Ignore log files and temporary runtime files
+*.log
+*.tmp
+pids
+
+# Ignore local environment keys and private credentials
+.env
+.env.local
+*.pem
+
+# Unignore a specific file even though its extension is ignored above
+!important.log

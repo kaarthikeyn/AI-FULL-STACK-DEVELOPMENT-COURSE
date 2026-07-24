@@ -1,0 +1,28 @@
+# Ignore system-specific files
+.DS_Store
+Thumbs.db
+
+# Ignore external dependencies and package folders
+node_modules/
+.venv/
+venv/
+env/
+
+# Ignore build outputs and compiled files
+dist/
+build/
+*.exe
+*.o
+
+# Ignore log files and temporary runtime files
+*.log
+*.tmp
+pids
+
+# Ignore local environment keys and private credentials
+.env
+.env.local
+*.pem
+
+# Unignore a specific file even though its extension is ignored above
+!important.log
